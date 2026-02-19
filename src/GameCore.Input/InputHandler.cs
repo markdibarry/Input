@@ -55,6 +55,19 @@ public class InputHandler : IPoolable
     }
 
     /// <summary>
+    /// Determines if an action has an associated action Id.
+    /// </summary>
+    /// <param name="alias">The alias of the action.</param>
+    /// <returns>True if the action exists and has an associated action Id.</returns>
+    public bool IsActionIdEmpty(string alias)
+    {
+        if (!_actions.TryGetValue(alias, out InputAction? action))
+            return false;
+
+        return action.ActionId.IsEmpty;
+    }
+
+    /// <summary>
     /// Clears all actions.
     /// </summary>
     public void Clear()
@@ -97,6 +110,18 @@ public class InputHandler : IPoolable
             return true;
 
         return false;
+    }
+
+    /// <summary>
+    /// <para>Get axis input by specifying two aliases: one negative and one positive.</para>
+    /// <para>This is a shorthand for writing <c>GetStrength("positive_action") - GetStrength("negative_action")</c>.</para>
+    /// </summary>
+    /// <param name="negativeAlias">The negative action alias.</param>
+    /// <param name="positiveAlias">The positive action alias.</param>
+    /// <returns>The combined action strength.</returns>
+    public float GetAxis(string negativeAlias, string positiveAlias)
+    {
+        return GetStrength(positiveAlias) - GetStrength(negativeAlias);
     }
 
     /// <summary>
